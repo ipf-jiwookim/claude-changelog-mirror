@@ -8,15 +8,16 @@
         <copyright><![CDATA[Claude.ai Documentation]]></copyright>
         <docs>https://claude.com/docs</docs>
         <item>
-            <title><![CDATA[v18.35363.0]]></title>
-            <link>https://claude.com/docs/cowork/changelog#v18-35363-0</link>
-            <guid isPermaLink="false">8942a02c4db785ae</guid>
+            <title><![CDATA[v18.35363.2]]></title>
+            <link>https://claude.com/docs/cowork/changelog#v18-35363-2</link>
+            <guid isPermaLink="false">f7b2f3d7a74ccb7a</guid>
             <pubDate>Thu, 03 Dec 2026 19:16:17 GMT</pubDate>
             <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.335.</p>
 <p>For administrators of SSH hosts: SSH helper version 3754268ff2b79cd48061380c856bf0e0153061f7. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).</p>
+<p>These notes also cover 18.35363.0, which many computers got first, with the same Claude Code and SSH helper versions.</p>
 <p><strong>General</strong></p>
 <ul>
-<li>Changed the x64 version of Claude on Windows on Arm computers: it now moves to the Arm version at the update after this one.</li>
+<li>Changed the x64 version of Claude on Windows on Arm computers: from 18.35363.0 on, it moves to the Arm version at its next update.</li>
 <li>Changed downloads and automatic saves that skip the save dialog: characters such as ampersands, quotes and emoji in file names are replaced with underscores.</li>
 <li>Changed plugins to load no connectors from a file, such as <code>.mcp.json</code>, that starts with a byte-order mark, except plugins that your organization provisions in third-party deployments. The plugin's page names the file and says how to fix it.</li>
 <li>Fixed many cases of clicks and key presses being ignored for a moment just after a button, card or menu appeared or moved, including Allow and other approval buttons.</li>

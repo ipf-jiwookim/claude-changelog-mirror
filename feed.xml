@@ -8,6 +8,71 @@
         <copyright><![CDATA[Claude.ai Documentation]]></copyright>
         <docs>https://claude.com/docs</docs>
         <item>
+            <title><![CDATA[Coming soon: Code Mode on third-party installs that you manage]]></title>
+            <link>https://claude.com/docs/cowork/changelog#coming-soon-code-mode-on-third-party-installs-that-you-manage</link>
+            <guid isPermaLink="false">497eebb8708c02e6</guid>
+            <pubDate>Tue, 08 Dec 2026 22:05:26 GMT</pubDate>
+            <content:encoded><![CDATA[<p>From the next release, people can also turn on the experimental <a href="https://code.claude.com/docs/en/code-mode">Code Mode</a> where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if <code>coworkEgressAllowedHosts</code> is <code>*</code> and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add <code>REPL</code> to <a href="https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools"><code>disabledBuiltinTools</code></a> before your computers update.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[v18.57950.1]]></title>
+            <link>https://claude.com/docs/cowork/changelog#v18-57950-1</link>
+            <guid isPermaLink="false">cd5f25b3153f8102</guid>
+            <pubDate>Tue, 08 Dec 2026 18:21:30 GMT</pubDate>
+            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.337.</p>
+<p>For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).</p>
+<p>These notes also cover 18.57950.0, which some computers got first, with the same Claude Code and SSH helper versions.</p>
+<p><strong>General</strong></p>
+<ul>
+<li>Added a notification one minute before the app restarts itself to install an overdue update.</li>
+<li>Fixed apps crashing or losing saved data when Claude read their SQLite database in Cowork.</li>
+<li>Fixed Claude emptying an attached file in Cowork when it copied the file back into a connected folder.</li>
+<li>Fixed Claude sometimes overwriting an edit that you made to a file in your folder after Claude had read or saved the file.</li>
+<li>Fixed Claude Setup on Windows deleting Cowork tasks and settings when it replaced an installed Claude with the version that needs no administrator rights.</li>
+<li>Fixed many more cases of clicks and key presses being ignored just after a button, menu, dialog or approval card appeared, moved or changed.</li>
+<li>Fixed many cases of typed words or messages being lost, or Send being ignored, while a chat or Cowork task was loading or a file was still attaching.</li>
+<li>Fixed commands in Cowork failing for good once the workspace's disk was full. To free space, use Help > Troubleshooting > Free Up Cowork Disk Space, which can now also delete old sessions' working files.</li>
+<li>Fixed many cases of Claude on Windows opening signed out when you reopened it right after closing it.</li>
+</ul>
+<p><strong>Code</strong></p>
+<ul>
+<li>Changed plugins in Code sessions: where your organization turns off local MCP servers, most plugins' local servers don't start, and the session says so. Before you update, change any hook that checks actions through such a server.</li>
+<li>Changed what SSH hosts need: Claude Code 2.1.337 and the SSH helper version that begins with b64ef881a84f. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.</li>
+<li>Changed Discard, when you switch branches, to move new files to the Trash instead of deleting them.</li>
+<li>Fixed Allow doing nothing on long permission requests until you had scrolled to the end.</li>
+<li>Fixed archiving or deleting a worktree session deleting a separate repository inside the worktree, and the automatic cleanup of unused worktrees deleting new files.</li>
+<li>Fixed deleting a session, or Discard, Stash and Commit as WIP, deleting the files of a disk, bucket or server folder mounted inside the session's or project's folder on macOS and Linux.</li>
+<li>Fixed Claude Code updates deleting other folders in the app's <code>claude-code</code> data folder, including conversations kept there.</li>
+</ul>
+<p><strong>3P</strong></p>
+<ul>
+<li>Added <code>autoUpdaterIdleRestartHours</code>: how many hours a Claude window in front can hold back a downloaded update on an idle device. Claude shows a notification one minute before it restarts. If the key is unset, the hold lasts until the update force-installs.</li>
+<li>Added <code>liveArtifactsEnabled</code>. Set it to <code>false</code> to turn off live artifacts, the interactive pages that Claude saves on people's computers. Existing ones then show only as a saved picture. If the key is unset, live artifacts are on.</li>
+<li>Added <code>usageTags</code> (beta): tags, such as client, that people fill in on Cowork projects. Your telemetry collector receives each project's tags with its usage, so you can see what a project costs.</li>
+<li>Added <code>projectCoordinatorEnabled</code>, off by default. Set it to <code>true</code> to give Cowork projects a main chat: people ask for what they need, and Claude starts threads that work at the same time and reports back. With it off, main chats from 18.57950.0 can still be read, but take no new messages.</li>
+<li>Added Code Mode (experimental) to local Code sessions and Linux and Mac SSH hosts on Bedrock, Vertex AI or Foundry, for people who turn it on in <code>settings.json</code>. Installs configured by a device profile or a server don't get it. To keep it off elsewhere, add <code>REPL</code> to <code>disabledBuiltinTools</code>.</li>
+<li>Added support for <code>WorktreeCreate</code> hooks on Linux SSH hosts: with Worktree on, a new session works in the hook's folder. It's on for Bedrock, Vertex AI, Foundry and most gateways without the Admin Console, so check your hosts' hooks. To turn it off, add <code>EnterWorktree</code> to <code>disabledBuiltinTools</code>.</li>
+<li>(breaking) Changed Auto mode in Code where Anthropic has ended its built-in check: if <code>inferenceGatewayAutoModeServerChecks</code> is <code>false</code> or the provider's check can't pass your gateway, Code asks people to approve risky actions or refuses them. To avoid this, let it pass, then remove the <code>false</code>.</li>
+<li>Changed tool search to be on by default on most gateways: Claude loads connector tools only when it needs them. If your gateway refuses the new beta value with an error other than 400 or 422, requests fail. Set <code>toolSearchEnabled</code> to <code>false</code> to keep it off.</li>
+<li>Changed the import prompt to show by default where <code>claudeAiImport.enabled</code> is on and Claude finds earlier sessions on the device. To keep it off, set <code>claudeAiImport.bannerBehavior</code> to <code>off</code>.</li>
+<li>Changed <code>toolPolicy</code> in <code>managedMcpServers</code>: in Chat and Cowork, a tool set to <code>allow</code> by its exact name no longer asks at every call when a wildcard, such as <code>"*"</code>, is set to <code>ask</code>. In Code, Claude Code's usual approval still applies.</li>
+<li>Changed <code>toolPolicy</code> for the built-in Microsoft 365 connector: an <code>allow</code> naming a tool that sends mail, changes events or posts in Teams counts if set by device management or the Admin Console. Chat and Cowork on people's computers then don't ask, even if set earlier. To keep approval, use <code>ask</code>.</li>
+<li>Changed <code>allowedPluginMarketplaces</code>: a marketplace in a private repository that has a credential and installs automatically no longer needs a commit SHA, and follows the newest version. Such entries that you had already marked automatic start to install after the update.</li>
+<li>Changed automatic marketplaces in <code>allowedPluginMarketplaces</code> to also install plugins that they list from other repositories on github.com, gitlab.com, bitbucket.org or the marketplace's own host. For pinned and <code>url</code> marketplaces, this covers only plugins with a full commit SHA in <code>sha</code>.</li>
+<li>Changed the Setup window's firewall allowlist for the built-in Microsoft 365 connector to include <code>*.svc.ms</code> and your cloud's SharePoint domains, where file content comes from. Export the list again and add the new rows to your firewall or proxy.</li>
+<li>Changed scheduled Cowork tasks so that a permission request with no answer is declined after two hours. Claude then finishes the task without that step and without later steps that need your approval. Before, the task waited until you answered.</li>
+<li>Changed the default model with a Claude API key or Console sign-in to match Claude Code in the terminal, instead of the newest model. A model you picked and an administrator's model list are unchanged.</li>
+<li>Changed Customize to one Plugins page that lists plugins, connectors and skills together.</li>
+<li>Deprecated <code>coworkTabEnabled</code>, <code>chatTabEnabled</code> and <code>chatAdvancedFileAnalysisEnabled</code>: the app stops reading them at 12:00 PM PT on December 17, 2026. Where they keep both Chat and Cowork off, both turn on then, or when you remove the settings, unless <code>desktopHome</code> is <code>off</code>.</li>
+<li>Fixed the exported Group Policy template starting each session retention period at 1 day, which deleted people's idle sessions when an administrator enabled the policy without changing the number. Policies that you have already set keep their number, so check them.</li>
+<li>Fixed the app on Windows opening claude.ai instead of your provider when PowerShell had written the saved configuration file.</li>
+<li>Fixed Cowork's workspace failing to start when the app can't download the workspace's copy of Claude Code. Shell commands and file previews work, and plugin commands fail until a download succeeds.</li>
+<li>Fixed chats in a project failing to save to memory when <code>allowedWorkspaceFolders</code> covers the whole home folder. Claude can now save notes in these chats, unless Claude Code's <code>allowManagedPermissionRulesOnly</code> is on.</li>
+<li>Fixed the built-in GitHub connector asking people to sign in again every eight hours when the organization's GitHub app issues tokens that expire. People who are signed in now sign in once more after the update.</li>
+<li>Fixed skill folders that were renamed, copied or added by hand being deleted at the next sync. They now go to the Trash.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
             <title><![CDATA[v18.35363.2]]></title>
             <link>https://claude.com/docs/cowork/changelog#v18-35363-2</link>
             <guid isPermaLink="false">99541337a4d2536e</guid>
@@ -632,109 +697,6 @@
 <li>Fixed Cowork tasks and chats showing "Claude Code crashed" when your organization's managed settings for Claude Code, such as a minimum version, stop it from starting. They now show "Claude Code couldn't start" and the reason.</li>
 <li>Fixed new Code sessions starting on the model and effort of the folder's last session when <code>alwaysStartWithDefaultModel</code> is on. They now start on the default model and effort.</li>
 <li>Fixed the token limit set with <code>inferenceMaxTokensPerWindow</code> not counting the tokens that subagents and conversation compaction use. People now reach the limit sooner, most of all in tasks that use subagents.</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[v4.23118.1]]></title>
-            <link>https://claude.com/docs/cowork/changelog#v4-23118-1</link>
-            <guid isPermaLink="false">bbb71f8affdf9f9e</guid>
-            <pubDate>Mon, 09 Nov 2026 19:03:51 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.321.</p>
-<p><strong>General</strong></p>
-<ul>
-<li>Changed how Claude Code finds the programs it starts itself on Windows, such as git: it no longer finds them through network (UNC) or relative PATH entries, or behind a link to a network share. Where Git is found only that way, sessions use PowerShell instead of Git Bash.</li>
-<li>Changed the certificate that signs Claude Code on macOS to a newer Developer ID certificate of the same Anthropic team (Team ID Q6L2SF6YDW). Rules that match the Team ID are unaffected; rules that pin the certificate itself need the new certificate added beside the old one.</li>
-<li>Fixed replies stopping with "API Error: EPROTO: The TLS handshake failed" when the connection broke partway through a reply. Claude now keeps what arrived and continues.</li>
-</ul>
-<p><strong>Code</strong></p>
-<ul>
-<li>Changed skills in a subfolder's <code>.claude/skills</code> folder to no longer load during a session when Claude Code's sandbox is on. To use them, start the session in that subfolder.</li>
-<li>Fixed Bash commands sometimes running in the wrong folder when Claude sent several at once and an earlier one changed folders.</li>
-<li>Fixed the project's skills, commands and agents that a worktree lacks, such as files git does not track, disappearing from the menu after Claude entered that worktree. While there, the main project folder's copies are listed and run.</li>
-</ul>
-<p><strong>Cowork</strong></p>
-<ul>
-<li>Fixed a task or chat showing "Claude Code crashed" at the next message when its saved state file was cut short.</li>
-</ul>
-<p><strong>3P</strong></p>
-<ul>
-<li>Changed <code>fable</code> in <code>inferenceModels</code> to request the newest Fable model, unless your gateway's <code>/v1/models</code> has an ID <code>fable</code> or a model tagged Fable. Requests can fail if that model isn't served. To pick one, keep <code>fable</code> and add an entry with its exact ID and <code>anthropicFamilyTier</code> set to <code>fable</code>.</li>
-<li>Changed tool calls made by a plugin's own code (a mod), rather than by Claude, to never show an approval card. They now run where only the user's approval or Auto mode would have stopped them, including connector tools with no <code>toolPolicy</code> entry. Such calls to a tool set to <code>ask</code> are refused.</li>
-<li>Fixed Cowork's Progress panel not ticking steps that a subagent marked done.</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[v4.23118.0]]></title>
-            <link>https://claude.com/docs/cowork/changelog#v4-23118-0</link>
-            <guid isPermaLink="false">30ba701b582ed0f9</guid>
-            <pubDate>Thu, 05 Nov 2026 18:22:29 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.317.</p>
-<p><strong>General</strong></p>
-<ul>
-<li>Changed the organization setting that blocks other accounts on a computer: once a member has signed in there, the Claude API key and Console sign-in and the computer's own third-party setup are unavailable too while the block lasts.</li>
-<li>Fixed a new chat's saved draft being deleted when only spaces or blank lines were typed before the draft had loaded.</li>
-<li>Fixed connections failing with a certificate error on computers whose company root certificate was renewed with a new key.</li>
-<li>Fixed Enter or Tab in the "/" menu running a command you had not chosen, or sending your half-typed text, when more commands finished loading.</li>
-<li>Fixed losing the saved sign-in when a company proxy or firewall answered its renewal with a block page.</li>
-<li>Fixed permission and question cards and the "Paused" and "Switched to" notices being cut off, with some buttons out of reach or running out of the card, at 400% zoom or in very short or narrow windows, and the "Switched to" notice not closing there.</li>
-<li>Fixed the third-party history import, the Code tab's queued message and task list, and several saved app files not being read on Windows when the user profile lives in an FSLogix profile container.</li>
-</ul>
-<p><strong>Code</strong></p>
-<ul>
-<li>Added a Minimize button to the Terminal, Browser, and iOS Simulator panes. A minimized pane stays as a small live view in a corner of the chat, or in the session rail when it's shown. You can expand it again or close it, and in a corner you can also move and resize it (not yet in third-party deployments).</li>
-<li>Changed SSH sessions to hold a message that has waited over a day for its host: it stays above the message box until you press Send now.</li>
-<li>Improved reconnecting SSH sessions through a slow proxy command or jump host on Mac and Linux: your message or Retry now waits up to 90 seconds, unless the SSH config sets <code>ConnectTimeout</code>.</li>
-<li>Improved SSH sessions on hosts that ask you to sign in at every connection: they can now ride out longer network gaps without a new sign-in.</li>
-<li>Fixed <code>SSL_CERT_FILE</code> and <code>SSL_CERT_DIR</code> in Claude Code's managed settings being overridden in Code sessions when the same variable is set on the computer.</li>
-<li>Fixed a Windows issue where quitting during a settings save could leave <code>~/.claude.json</code> empty.</li>
-<li>Fixed attached files sometimes failing to upload when the network connection changed during the upload.</li>
-<li>Fixed Claude being unable to read the files of plugins turned on in the managed-settings file when allowed workspace folders are set, for organizations with no server-managed settings.</li>
-<li>Fixed HTML previews in SSH and WSL sessions showing empty charts and tables that the page's own scripts draw. Organizations that set <code>disableBrowserExternalNavigation</code> in Claude Code's <code>managed-settings.json</code> keep scripts off in these previews.</li>
-<li>Fixed SSH sessions failing to start: "Couldn't start the remote server" on hosts whose home folder is on a slow network drive, and Claude Code start failures on Windows hosts that are not set to English, where low memory and similar causes are now retried and shown with their own message.</li>
-<li>Fixed SSH sessions losing background work on the host after your Claude account's sign-in ran out while the app was away.</li>
-<li>Fixed SSH sessions not reconnecting by themselves after the network drops during a sign-in (with a saved password: one more try while you are at the computer, and one about 30 minutes later if nobody is; Mac and Linux) or after a long outage when the host's firewall limits new connections.</li>
-<li>Fixed the app reconnecting over and over, signing in each time, to an SSH host whose shell start-up files print text or change HOME, now saying what to fix at the first refusal, and SSH sign-in questions from an earlier jump host getting lost when a later jump host shares connections.</li>
-</ul>
-<p><strong>Cowork</strong></p>
-<ul>
-<li>Fixed a comment on a file seeming to send from a read-only task. It is now saved on the file.</li>
-<li>Fixed Cowork deletions left unsent on the few Windows PCs where an October update moved the app's data folder only part way.</li>
-<li>Fixed imported tasks sometimes starting without your organization's allowed domains when the app was slow to start.</li>
-<li>Fixed imported tasks using Memory after your admin or you turned Memory off.</li>
-<li>Fixed new cloud tasks requesting a model that isn't available to you.</li>
-<li>Fixed removing an import from Settings > Import leaving behind a task whose saved record could not be read.</li>
-<li>Fixed the app closing, reopening and setting up Claude's workspace again when the workspace could not download or set up its copy of Claude Code.</li>
-</ul>
-<p><strong>3P</strong></p>
-<ul>
-<li>Added "Apps gateway admin" to the user menu, where a Claude apps gateway's spend admins set spend limits and pooled budgets, see spend, and export spend by group and the log of spend limit changes. It shows where people use the gateway's own sign-in and <code>bootstrapUrl</code> is on the gateway's address.</li>
-<li>Added <code>claudeCodeProcessWrapperEnabled</code>: starts Code sessions through the <code>processWrapper</code> launcher in Claude Code's managed settings, on the device or the SSH host. The launcher must supply the inference credential. Not used for sessions that run on Windows, in WSL or in Cowork.</li>
-<li>Added <code>disableDesktopLocalSessions</code>: turns off Code sessions that run on the device, WSL included, so Code offers only remote environments such as SSH. Set <code>sshHostAllowlist</code> too.</li>
-<li>Added <code>disableWslSessions</code> (MDM profile only): blocks Code sessions inside WSL. Unset, they stay blocked on managed devices, and only a machine-wide <code>false</code> allows them.</li>
-<li>Added <code>sshConfigs</code> (beta): SSH connections offered to everyone in Code's environment menu. Every connection is still checked against <code>sshHostAllowlist</code>.</li>
-<li>Added a "JSON config (redacted)" export to Setup on managed devices, for importing into the Admin Console. The values of API key, token and header settings are masked. Check URLs, arguments and text fields before sharing it.</li>
-<li>Added a "Your usage limits" card to Settings > Usage that shows your session and weekly usage limits, where you sign in to a gateway in the app and it reports them. Spend limits do not show there.</li>
-<li>Added a confirmation before you add, upload or turn on a plugin that your organization didn't provide.</li>
-<li>Added a dismissible in-app notice, where a device profile sets <code>forceLoginOrgUUID</code>, that the saved Claude Console sign-in will stop working after a future update because its organization is not on the list. It shows the organization's ID to add.</li>
-<li>Added memory to scheduled Cowork tasks that are not in a project: when memory is on, they can read what Cowork remembers but do not save new memories.</li>
-<li>Added sign-in for a plugin's own connector in Cowork and Chat. One sign-in serves all your tasks, chats and scheduled tasks.</li>
-<li>(breaking) Removed <code>organizationPluginsUrl</code>. Plugins it installed no longer load, even where the key is still set. Offer any you still need through <code>allowedPluginMarketplaces</code>.</li>
-<li>Changed <code>claudeAiImport.enabled</code>: Import now also brings projects, memory, scheduled tasks, saved skills, uploaded plugins and some preferences from a Claude Desktop export that the user confirms is their own. Memory and preferences apply at once. Tasks, plugins and skills arrive turned off.</li>
-<li>Changed <code>claudeAiImport.exportEnabled</code>: an export now also holds attached files, projects and their files, memory, scheduled tasks, saved skills, uploaded plugins, some preferences and local MCP servers. Passwords or API keys in them are included. Sign-ins and the servers' variable values are not.</li>
-<li>Changed <code>disableNonessentialServices</code> to also stop the Code tab from reading the status of GitLab merge requests and Gerrit changes. GitHub is not affected.</li>
-<li>Changed Chat and Cowork on macOS and Linux to ignore cross-certificates between old and renewed private root CAs. If a gateway's or proxy's issuing CA names one by serial number, requests can fail with a certificate error. Put both roots and that CA in the certificate store, then restart Claude.</li>
-<li>Changed Cowork and Chat so the line that shows what Claude is doing reads "Needs your input" while a task waits for you, and "Nothing new from Claude for 2 minutes", counting up, once Claude has sent nothing for two minutes while no tool is running.</li>
-<li>Changed Cowork and Chat to stay at your sent message while a long reply appears. To follow the reply, scroll to the end or press the round button above the message box.</li>
-<li>Changed downloaded updates on macOS and Windows to install sooner: Claude restarts by itself after ten minutes with no Claude window in use and no task running. <code>disableAutoUpdates</code> still turns updates off.</li>
-<li>Changed HTML previews in SSH and WSL sessions to run the page's inline scripts. To keep them off, set <code>disableBrowserExternalNavigation</code> in Claude Code's managed settings (it also limits the Browser pane to localhost). In a new file, add <code>parentSettingsBehavior: "merge"</code> to keep Desktop's policy.</li>
-<li>Changed local Code sessions on macOS and Linux: where an organization's configuration sets <code>allowedWorkspaceFolders</code>, or leaves <code>coworkEgressAllowedHosts</code> unset or without <code>*</code>, Claude can still read Terminal panel tabs but no longer opens or types in them. Your own use of the panel is unchanged.</li>
-<li>Changed profiles exported from Setup with Deployment mode set to Third-party only to also set <code>disableDeploymentModeChooser</code>, so that earlier versions hide Claude.ai sign-in too.</li>
-<li>Fixed <code>/etc/claude-desktop/managed-settings.json</code> on Linux refusing the unredacted JSON config that Setup's Export menu writes. Earlier versions still refuse it.</li>
-<li>Fixed live artifacts that failed on a connector tool nobody had approved, with nothing to click. The artifact now asks the person to allow the tool.</li>
-<li>Fixed Settings > Import &#x26; export asking for an app update, with no way to sign in or choose a file, on computers with an older Claude Code. Import now downloads the Claude Code it needs.</li>
-<li>Fixed the built-in GitHub connector's tools failing behind a proxy. They now follow <code>egressProxyPacUrl</code>, <code>egressProxyUrl</code> or the system proxy. For a ghe.com tenant, also allow <code>api.&#x3C;tenant>.ghe.com</code>.</li>
-<li>Fixed uploaded plugins working only in the tab they were uploaded from, or missing on MSIX installs below Windows 11 and where the app's data folder is reached through a link. Upload earlier ones again, choosing Replace if asked, to use them in every tab.</li>
-<li>Fixed what you see at a Claude apps gateway's spend limit or group budget: the Code tab shows the gateway's own message instead of rate-limit errors, notices no longer offer a plan upgrade, and the "Billing issue" banner is hidden while those notices show.</li>
 </ul>]]></content:encoded>
         </item>
     </channel>

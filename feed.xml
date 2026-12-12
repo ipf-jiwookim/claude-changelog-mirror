@@ -8,6 +8,27 @@
         <copyright><![CDATA[Claude.ai Documentation]]></copyright>
         <docs>https://claude.com/docs</docs>
         <item>
+            <title><![CDATA[v19.9903.1]]></title>
+            <link>https://claude.com/docs/cowork/changelog#v19-9903-1</link>
+            <guid isPermaLink="false">171490706611be59</guid>
+            <pubDate>Fri, 11 Dec 2026 21:33:19 GMT</pubDate>
+            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.345.</p>
+<p>For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).</p>
+<p><strong>General</strong></p>
+<ul>
+<li>Fixed plugins staying on an old version on Windows when one of their programs was running during an update.</li>
+</ul>
+<p><strong>Code</strong></p>
+<ul>
+<li>Changed what SSH hosts need: Claude Code 2.1.345. If you install it on SSH hosts yourself, serve it from your own mirror, or start your own copy through a launcher, add it before computers update, or they might not reach SSH sessions there.</li>
+<li>Changed Stop in Code sessions to also end background agents' use of your apps, and added a Stop button that shows while they use them.</li>
+<li>Fixed older Code conversations being deleted on Macs because of <code>cleanupPeriodDays</code> under <code>Settings</code> in a <code>com.anthropic.claudecode</code> profile. Claude Code ignores it there again.</li>
+<li>Fixed the app freezing each time a session started on Windows, after one slow start.</li>
+<li>Fixed commands being refused in SSH and WSL worktree sessions opened on a subfolder, when the repository has a hook with a relative path.</li>
+<li>Fixed new worktrees starting from old commits in Bitbucket repositories that use SSH.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
             <title><![CDATA[v19.9903.0]]></title>
             <link>https://claude.com/docs/cowork/changelog#v19-9903-0</link>
             <guid isPermaLink="false">64b6714131e34110</guid>

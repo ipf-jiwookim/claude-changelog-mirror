@@ -8,12 +8,13 @@
         <copyright><![CDATA[Claude.ai Documentation]]></copyright>
         <docs>https://claude.com/docs</docs>
         <item>
-            <title><![CDATA[v19.39161.0]]></title>
-            <link>https://claude.com/docs/cowork/changelog#v19-39161-0</link>
-            <guid isPermaLink="false">764766073f96e71a</guid>
+            <title><![CDATA[v19.39161.1]]></title>
+            <link>https://claude.com/docs/cowork/changelog#v19-39161-1</link>
+            <guid isPermaLink="false">5692e91d005d83f0</guid>
             <pubDate>Thu, 17 Dec 2026 18:13:20 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.351.</p>
+            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.352.</p>
 <p>For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).</p>
+<p>These notes also cover 19.39161.0, which some computers got first. It had Claude Code 2.1.351.</p>
 <p><strong>General</strong></p>
 <ul>
 <li>Changed tasks and scheduled runs on your computer that a quit, an update, or a crash cut off: if it was within the last 24 hours, they now continue when Claude starts again or when you open them. To end a task for good, press Stop.</li>
@@ -23,6 +24,7 @@
 <li>Fixed Change location in Settings overwriting files that have the same name in the new folder. They now go to a "Replaced files" folder there.</li>
 <li>Fixed more crashes, and lost sign-ins, on Windows when the computer is short of memory for a moment.</li>
 <li>Fixed new sessions and settings not being saved, and high CPU and memory use, on some Windows computers where Claude's data folder is a link to another folder. This fix doesn't apply to third-party deployments.</li>
+<li>Fixed conversations on Windows losing messages when antivirus or backup software briefly locks the conversation's file.</li>
 <li>Fixed some MCP servers losing their tools after a short network loss.</li>
 <li>Fixed some desktop extensions never starting, and local connectors that run on your own Node.js, such as those started with <code>npx</code>, failing to start where a company's network inspects encrypted traffic.</li>
 <li>Fixed tasks failing to start, and losing their attached files, when you had to approve a security check first.</li>
@@ -32,7 +34,7 @@
 <ul>
 <li>Added "Find missing sessions" to the page that lists all your Code sessions: it brings back sessions on this computer that disappeared from the list.</li>
 <li>Added to SSH and WSL sessions: moving a session that has no worktree to another folder, with Change folder… or <code>/cd</code>, and answering questions that MCP servers ask you. WSL sessions also get Add folder and <code>/add-dir</code>.</li>
-<li>Changed what SSH hosts need: Claude Code 2.1.351 and the SSH helper version that begins with b1ed95ffed62. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.</li>
+<li>Changed what SSH hosts need: Claude Code 2.1.352 and the SSH helper version that begins with b1ed95ffed62. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.</li>
 <li>Deprecated older SSH methods: as early as January 4, 2027, Claude may not connect to hosts that offer only <code>diffie-hellman-*</code> key exchanges or need a DSA key. Its built-in SSH client, used on some Windows computers, may also drop <code>ecdh-sha2-nistp256</code> and <code>curve25519-sha256</code>. The app warns you first.</li>
 <li>Fixed some Code sessions staying stopped after the app quit or updated: the app no longer stops at four interrupted sessions, and scheduled runs and sessions started from another device now continue too.</li>
 <li>Fixed a session's worktree being removed, or given to a new session, when you archived or deleted the session while Claude Code still ran there in a terminal. Archiving an SSH or WSL session also no longer deletes a repository in a Git-ignored folder of its worktree.</li>
@@ -49,10 +51,13 @@
 <li>Changed Manual mode in the Claude tab on Amazon Bedrock (except Sonnet 4.5, Opus 4.1, and older models), Vertex AI, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed): your provider now checks shell commands, even with Auto mode off, and flagged ones don't run.</li>
 <li>Changed Code sessions that a quit or update interrupted: they now continue at the next launch without anyone opening them, as tasks do too. So work can run on your model provider with nobody at the computer. To prevent that, people press Stop before they quit.</li>
 <li>Changed how many subagents can run at once in a session: now 64, or 32 on computers with 4 GB of memory or less. It was 20. Large jobs can cost more or reach your provider's rate limits. To set another limit, use <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> under <code>env</code> in Claude Code's settings.</li>
+<li>Changed when Claude summarizes long conversations with Claude Sonnet 5.5 and Claude Haiku 5.5 in the Claude tab: now at about 467,000 tokens, which costs less.</li>
+<li>Changed shell commands in the Code tab where a hook or plugin reads results: a command can move to the background after a minute, and <code>PostToolUse</code> hooks then don't see its output. To stop all background work, set <code>CLAUDE_CODE_DISABLE_BACKGROUND_TASKS</code> to <code>1</code> under <code>env</code> in Claude Code's settings.</li>
 <li>Changed Claude Code's OpenTelemetry data to count every billed reply, including stopped and retried ones, so totals can rise without more use. Each try now has its own <code>api_request</code> event, so add them up for a request's total.</li>
 <li>Changed <code>blockReadsOutsideWorkingDirectories</code> where Claude uses Anthropic's API directly: in Auto mode, a shell command that may read outside the session's folders no longer asks, and Auto mode's safety check decides. Claude's file tools still refuse such reads.</li>
 <li>Changed <code>sshHostProgramsPreinstalled</code>: if an SSH host lacks the exact versions that Claude needs, Claude now uses older ones from the folder that you fill: Claude Code up to ten versions older, but not older than 2.1.347, and the SSH helper from the December 15, 2026 release or later.</li>
 <li>Improved the Plugins page for marketplaces whose <code>source</code> is <code>url</code>: it shows all plugins at once, downloads one only when it's added or installed by policy, and a faulty one no longer hides the others. If you set <code>manifestSha256</code>, update it whenever your list changes, or people can't add plugins.</li>
+<li>Fixed tool calls running without their inputs behind gateways that send a tool call's whole input at once. If you install Claude Code on SSH hosts yourself, they need 2.1.352 for this fix.</li>
 <li>Fixed every message failing on newer models behind a gateway that answers 403 to the beta value <code>per-turn-control-2026-07-01</code>, if the error names that value.</li>
 <li>Fixed <code>rm -rf .git</code> failing in the Code tab on a Mac, which could make the commands after it lose files.</li>
 <li>Fixed Claude undoing edits that you made by hand in a design or slide deck when it saved its older copy of the file.</li>
@@ -60,6 +65,15 @@
 <li>Fixed Test connection in the Setup window, and the notice at launch, reporting HTTP 429 when the provider does answer Claude's own messages.</li>
 <li>Fixed tasks not running on Windows laptops with an 8-core Snapdragon X processor, because Claude's workspace froze or didn't start.</li>
 </ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[v19.39161.0]]></title>
+            <link>https://claude.com/docs/cowork/changelog#v19-39161-0</link>
+            <guid isPermaLink="false">20dc1f5c1e3c10fe</guid>
+            <pubDate>Thu, 17 Dec 2026 20:36:25 GMT</pubDate>
+            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.351.</p>
+<p>For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).</p>
+<p>The notes of this release are under 19.39161.1.</p>]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[v19.28495.1]]></title>
@@ -729,38 +743,6 @@
 <li>Fixed sessions with many images on Vertex AI stopping at the 30 MB request limit. Claude now compacts the conversation and goes on.</li>
 <li>Fixed SSH sessions on Linux and Mac hosts refusing file work under <code>allowedWorkspaceFolders</code>, or in a worktree after a reconnect, with the app closed or the computer asleep. The host now uses the folders the session started with, so a tighter list reaches a running session only when the app is back.</li>
 <li>Fixed Web search showing as "Blocked by your admin" under Connectors where your organization replaces it with its own search connector. A web tool listed in <code>disabledBuiltinTools</code> now has no row there, so Connectors doesn't show that it is off.</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[v5.11492.5]]></title>
-            <link>https://claude.com/docs/cowork/changelog#v5-11492-5</link>
-            <guid isPermaLink="false">f2ce45e0fa6ebdbb</guid>
-            <pubDate>Fri, 13 Nov 2026 23:22:08 GMT</pubDate>
-            <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.325.</p>
-<p>For administrators of SSH hosts: SSH helper version 87375cc7c944eb9d45c8d9267edc70a4b4827961.</p>
-<p><strong>General</strong></p>
-<ul>
-<li>No user-facing changes.</li>
-</ul>
-<p><strong>Code</strong></p>
-<ul>
-<li>Changed sandboxed shell commands on macOS and Linux: most ask first in Manual and Accept edits, and Auto mode checks many of them. A routine can stop at a prompt. To undo this, add <code>"autoAllowBashIfSandboxed": true</code> to the <code>sandbox</code> block of <code>~/.claude/settings.json</code>, creating it if needed.</li>
-<li>Changed sandboxed shell commands so that <code>git worktree add</code>, <code>move</code> and <code>remove</code> fail, as does a commit in a worktree the session was not started in or given.</li>
-<li>Changed some shell allow rules that name a variable, such as <code>Bash(NODE_ENV*)</code>, to stop matching, so those commands ask for approval.</li>
-<li>Changed workflows in local sessions to pause at your Claude plan's usage limit and continue after it resets, if the reset is within a day and Auto-continue when limits reset is on.</li>
-<li>Fixed a session staying busy after another of your sessions sent it the same message twice or many messages at once.</li>
-</ul>
-<p><strong>Cowork</strong></p>
-<ul>
-<li>No user-facing changes.</li>
-</ul>
-<p><strong>3P</strong></p>
-<ul>
-<li>Changed certificate checks: under a company CA that limits DNS names, a certificate with IP addresses but no DNS name is refused if its common name is an IP address or a domain the CA does not allow. Turns to such a gateway fail until its certificate lists an allowed DNS name.</li>
-<li>Changed most shell commands in Claude Code's sandbox (default on managed macOS and Linux) to ask first (see Code). To undo, add <code>"autoAllowBashIfSandboxed": true</code> to the <code>sandbox</code> block of its <code>managed-settings.json</code> (SSH: on the host). A new file needs top-level <code>"parentSettingsBehavior": "merge"</code>.</li>
-<li>Changed nothing about shell prompts in a deployment that runs every session on a server (not an SSH host) and none on the device: that server runs its own Claude Code, not the app's. Keep <code>autoAllowBashIfSandboxed</code> out of that server's managed settings, or it refuses to start sessions.</li>
-<li>Fixed sessions failing to start on Windows when the organization's managed settings are very long, for example a long model list or many allowed hosts.</li>
-<li>Fixed turns failing when a gateway answers with 403 for an expired token from a credential helper, or for a sign-in past its stated expiry. Claude now gets a fresh token and retries.</li>
 </ul>]]></content:encoded>
         </item>
     </channel>

@@ -10,7 +10,7 @@
         <item>
             <title><![CDATA[v19.39161.4]]></title>
             <link>https://claude.com/docs/cowork/changelog#v19-39161-4</link>
-            <guid isPermaLink="false">6a3ef0184344eff1</guid>
+            <guid isPermaLink="false">727ac74f31b93bfa</guid>
             <pubDate>Fri, 18 Dec 2026 20:57:47 GMT</pubDate>
             <content:encoded><![CDATA[<p>Bundled Claude Code version: 2.1.353.</p>
 <p>For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).</p>
@@ -23,6 +23,8 @@
 </ul>
 <p><strong>Code</strong></p>
 <ul>
+<li>Added to each session window: its own sidebar for switching sessions, its own split view, and a name and a color that you can choose. To open a session window, choose File > New Window. Third-party deployments don't get these additions in this version.</li>
+<li>Added a way to reopen a session window that you just closed, with its sessions and layout: in the Code tab, press Cmd+Shift+T (Ctrl+Shift+T on Windows and Linux). Third-party deployments don't get this addition in this version.</li>
 <li>Changed what SSH hosts need: Claude Code 2.1.353. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.</li>
 <li>Fixed Claude's <code>find</code> commands on macOS and Linux deleting files in folders that the command was meant to skip. A command with both <code>-prune</code> and <code>-delete</code> now stops and deletes nothing.</li>
 <li>Fixed every command in a session waiting for very slow login files, such as <code>~/.zprofile</code>, on macOS and Linux. Now usually only the first commands wait. In sessions with the sandbox on, every command still waits.</li>
